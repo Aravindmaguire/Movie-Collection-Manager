@@ -72,10 +72,11 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
      * Usage: movieRepository.findByGenre("Action")
      *   → Returns all Action movies
      * 
+     * @param userId the ID of the user who owns the movies
      * @param genre the genre to search for (e.g., "Action", "Comedy")
      * @return list of movies matching the genre
      */
-    List<Movie> findByGenre(String genre);
+    List<Movie> findByUserIdAndGenre(Long userId, String genre);
 
     /**
      * Find all movies by their watched status.
@@ -88,10 +89,11 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
      *   movieRepository.findByWatched(true)  → Returns all watched movies
      *   movieRepository.findByWatched(false) → Returns all unwatched movies
      * 
+     * @param userId the ID of the user who owns the movies
      * @param watched true for watched movies, false for unwatched
      * @return list of movies matching the watched status
      */
-    List<Movie> findByWatched(boolean watched);
+    List<Movie> findByUserIdAndWatched(Long userId, boolean watched);
 
     /**
      * Search movies by title (partial match, case-insensitive).
@@ -108,10 +110,11 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
      * Why "Containing"? → Matches if the search text appears ANYWHERE in the title
      * Why "IgnoreCase"? → "dark" matches "Dark", "DARK", "dArK", etc.
      * 
+     * @param userId the ID of the user who owns the movies
      * @param title the search keyword
      * @return list of movies whose titles contain the keyword
      */
-    List<Movie> findByTitleContainingIgnoreCase(String title);
+    List<Movie> findByUserIdAndTitleContainingIgnoreCase(Long userId, String title);
 
     /**
      * Get all movies sorted by rating in DESCENDING order (highest rated first).
@@ -125,9 +128,10 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
      * Usage: movieRepository.findAllByOrderByRatingDesc()
      *   → Returns [10-rated movie, 9-rated movie, 8-rated movie, ...]
      * 
+     * @param userId the ID of the user who owns the movies
      * @return all movies sorted by rating (highest first)
      */
-    List<Movie> findAllByOrderByRatingDesc();
+    List<Movie> findByUserIdOrderByRatingDesc(Long userId);
 
     /**
      * Get all movies sorted by release year in DESCENDING order (newest first).
@@ -139,7 +143,15 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
      * Usage: movieRepository.findAllByOrderByReleaseYearDesc()
      *   → Returns [2024 movie, 2023 movie, 2020 movie, ...]
      * 
+     * @param userId the ID of the user who owns the movies
      * @return all movies sorted by release year (newest first)
      */
-    List<Movie> findAllByOrderByReleaseYearDesc();
+    List<Movie> findByUserIdOrderByReleaseYearDesc(Long userId);
+
+    /**
+     * Find all movies owned by a specific user.
+     * @param userId the ID of the user
+     * @return list of movies owned by the user
+     */
+    List<Movie> findByUserId(Long userId);
 }

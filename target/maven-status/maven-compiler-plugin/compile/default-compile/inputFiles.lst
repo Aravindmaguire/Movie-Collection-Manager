@@ -1,5 +1,12 @@
+D:\Movie Collection Manager\src\main\java\com\moviemanager\config\SecurityConfig.java
+D:\Movie Collection Manager\src\main\java\com\moviemanager\controller\AuthController.java
 D:\Movie Collection Manager\src\main\java\com\moviemanager\controller\MovieController.java
 D:\Movie Collection Manager\src\main\java\com\moviemanager\entity\Movie.java
+D:\Movie Collection Manager\src\main\java\com\moviemanager\entity\User.java
 D:\Movie Collection Manager\src\main\java\com\moviemanager\MovieCollectionManagerApplication.java
 D:\Movie Collection Manager\src\main\java\com\moviemanager\repository\MovieRepository.java
+D:\Movie Collection Manager\src\main\java\com\moviemanager\repository\UserRepository.java
+D:\Movie Collection Manager\src\main\java\com\moviemanager\security\CustomUserDetailsService.java
+D:\Movie Collection Manager\src\main\java\com\moviemanager\security\JwtFilter.java
+D:\Movie Collection Manager\src\main\java\com\moviemanager\security\JwtUtil.java
 D:\Movie Collection Manager\src\main\java\com\moviemanager\service\MovieService.java
